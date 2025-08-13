@@ -1,0 +1,24 @@
+/* Utility styles */
+.flex-center {
+  @apply flex items-center justify-center;
+}
+
+.text-shadow {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.shadow-custom {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+.rounded-full {
+  border-radius: 9999px;
+}
+
+.opacity-75 {
+  opacity: 0.75;
+}
+
+.z-top {
+  z-index: 9999;
+}

@@ -1,0 +1,28 @@
+/* Theme styles */
+:root {
+  --color-primary: #3b82f6;
+  --color-secondary: #f59e0b;
+  --color-danger: #ef4444;
+  --color-success: #22c55e;
+  --color-warning: #eab308;
+}
+
+.dark-mode {
+  --color-bg: #1f2937;
+  --color-text: #f3f4f6;
+}
+
+.light-mode {
+  --color-bg: #f9fafb;
+  --color-text: #1f2937;
+}
+
+body.dark-mode {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+body.light-mode {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}

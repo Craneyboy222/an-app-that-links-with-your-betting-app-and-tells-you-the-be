@@ -1,0 +1,12 @@
+{
+  "agent": {
+    "name": "BettingInsightsAI",
+    "version": "1.0",
+    "capabilities": [
+      "Data Analysis",
+      "Recommendation Generation",
+      "Trend Detection"
+    ],
+    "framework": "Scikit-learn"
+  }
+}

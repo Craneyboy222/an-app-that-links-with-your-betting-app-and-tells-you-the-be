@@ -1,0 +1,44 @@
+/* Global styles */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body {
+  @apply bg-gray-100 text-gray-900;
+  font-family: 'Inter', sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+a {
+  @apply text-blue-600 hover:text-blue-800;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+button {
+  @apply cursor-pointer focus:outline-none;
+}
+
+input, textarea {
+  @apply border rounded-md px-3 py-2;
+  border-color: #d1d5db;
+  transition: border-color 0.3s;
+}
+
+input:focus, textarea:focus {
+  border-color: #3b82f6;
+}
+
+.container {
+  @apply mx-auto px-4;
+  max-width: 1280px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.visible {
+  display: block !important;
+}

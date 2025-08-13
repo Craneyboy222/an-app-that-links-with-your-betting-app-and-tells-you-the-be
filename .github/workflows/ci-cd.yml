@@ -1,0 +1,49 @@
+name: CI/CD
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v2
+    - name: Set up Node.js
+      uses: actions/setup-node@v2
+      with:
+        node-version: '14'
+    - name: Install dependencies
+      run: npm install
+    - name: Run tests
+      run: npm test
+    - name: Build Docker images
+      run: |
+        docker build -t betting-app-frontend ./frontend
+        docker build -t betting-app-backend ./backend
+        docker build -t betting-app-analysis ./analysis
+    - name: Push Docker images
+      run: |
+        echo ${{ secrets.DOCKER_PASSWORD }} | docker login -u ${{ secrets.DOCKER_USERNAME }} --password-stdin
+        docker push betting-app-frontend
+        docker push betting-app-backend
+        docker push betting-app-analysis
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+    - name: Set up Kubernetes
+      uses: azure/setup-kubectl@v1
+      with:
+        version: 'latest'
+    - name: Deploy to Kubernetes
+      run: |
+        kubectl apply -f k8s/deployment.yaml
+    - name: Run security scans
+      run: |
+        npm audit
+        docker scan betting-app-frontend
+        docker scan betting-app-backend
+        docker scan betting-app-analysis
